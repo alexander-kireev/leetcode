@@ -1,2 +1,2 @@
-l = [1,2,3]
-print(sum(l))
+x = "aaaa"
+print(set(x))

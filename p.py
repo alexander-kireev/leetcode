@@ -1,4 +1,5 @@
-s1 = "hello"
-s2 = "he"
+l = [[1, 4], [3, 6], [2, 8]]
 
-print(s1.endswith(s2))
+l.sort(key=lambda x: x[1])
+
+print(l)

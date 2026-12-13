@@ -1,5 +1,10 @@
-l = [[1, 4], [3, 6], [2, 8]]
+l = [17,13,11,2,3,5,7]
+l = [2,3,5,11,13,17]
 
-l.sort(key=lambda x: x[1])
+mid = (len(l) + 1) // 2
 
-print(l)
+first = l[:mid]
+second = l[mid:]
+
+print(first)
+print(second)

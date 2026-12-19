@@ -1,13 +1,13 @@
-def waysToSplitArray(nums):
+def waysToSplitArray(nums: list[int]) -> int:
+    right = sum(nums)
     ways = 0
-
-    total = sum(nums)
     left = 0
 
-    for num in nums[:-1]:
-        left += num
+    for i in range(len(nums) - 1):
+        left += nums[i]
+        right -= nums[i]
 
-        if left >= total - left:
+        if left >= right:
             ways += 1
 
     return ways
@@ -16,26 +16,19 @@ def waysToSplitArray(nums):
 tests = [
     ([10, 4, -8, 7], 2),
     ([2, 3, 1, 0], 2),
-    ([0, 0, 0], 2),
-    ([1, 1], 1),
-    ([1, 2], 0),
-    ([2, 1], 1),
     ([-1, -2, -3], 2),
-    ([-3, -2, -1], 1),
+    ([0, 0, 0, 0], 3),
     ([1, 2, 3, 4], 1),
-    ([5, -5, 5, -5], 3),
-    ([1] * 100000, 50000),
+    ([-5, 1, 2], 0),
+    ([3, -4, 1, 0], 2),
+    ([5, 5], 1),
+    ([1, 2], 0),
+    ([0, -1], 1),
 ]
-
-passed = 0
 
 for i, (nums, expected) in enumerate(tests, 1):
     result = waysToSplitArray(nums)
-    success = result == expected
-    passed += success
-
-    print(f"Test {i}: {'PASS' if success else 'FAIL'}")
-    print(f"  Expected: {expected}")
-    print(f"  Actual:   {result}")
-
-print(f"\nPassed: {passed}/{len(tests)}")
+    print(
+        f"Test {i}: {'PASS' if result == expected else 'FAIL'}"
+        f" | Expected: {expected} | Got: {result}"
+    )

@@ -1,23 +1,17 @@
 def subarraySum(nums: list[int], k: int) -> int:
     counts = {0: 1}
+    subarrays = 0
     prefix = 0
-    ans = 0
 
-    for i in range(len(nums)):
-        prefix += nums[i]
+    for num in nums:
+        prefix += num
         needed = prefix - k
-
-        ans += counts.get(needed, 0)
+        subarrays += counts.get(needed, 0)
         counts[prefix] = counts.get(prefix, 0) + 1
 
-    return ans
-    # subarrays = {
-        # 1: 1
-        # 0: 1
-        #
-    #}
-    # [1, -1, 1, 1]   k=1   ans=5
-    # 
+    return subarrays
+
+
     pass
 
 
